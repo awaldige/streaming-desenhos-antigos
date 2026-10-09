@@ -1,81 +1,180 @@
-📺 Desenhos Antigos — Streaming Retrô & Cloud Architecture
+# 📺 Streaming Desenhos Antigos
 
-📖 Visão Geral
-Este é um projeto Full Stack de alto desempenho que simula uma plataforma de streaming focada em desenhos clássicos. O sistema utiliza uma arquitetura baseada em nuvem, integrando múltiplas plataformas para garantir persistência de dados, segurança de credenciais e alta disponibilidade de mídia.
+Plataforma web desenvolvida para apresentar e organizar um catálogo de desenhos animados clássicos, combinando uma interface intuitiva com recursos de consulta e gerenciamento de conteúdo.
 
-O projeto demonstra competências avançadas em Engenharia de Software, manipulação de APIs de terceiros, segurança SSL/TLS e otimização de interface com Vanilla JavaScript.
+O projeto foi desenvolvido com tecnologias web e integra frontend, backend e banco de dados, servindo como demonstração prática de desenvolvimento Full Stack.
 
-🏗️ Arquitetura do Projeto
-O sistema foi desenhado para operar de forma distribuída e resiliente, superando as limitações de sistemas de arquivos efêmeros:
+---
 
-Frontend & Backend (Hospedagem): Render (Ambiente de execução PHP 8.x).
+## 🌐 Demonstração Online
 
-Banco de Dados Gerenciado: Aiven (Instância MySQL Remota com conexão segura via SSL).
-
-Storage de Mídia (CDN): Cloudinary (Armazenamento permanente e entrega otimizada de capas).
-
-📊 Funcionalidades Implementadas
-☁️ Infraestrutura & Segurança Cloud
-[x] Conexão SQL Segura: Implementação de túnel TLS/SSL obrigatório entre o Render e o Aiven para proteção contra ataques Man-in-the-Middle.
-
-[x] Persistência de Imagens: Integração via cURL com a API do Cloudinary para evitar perda de arquivos em deploys de servidores efêmeros.
-
-[x] Segurança de Credenciais: Uso de algoritmos de hashing Bcrypt (password_hash) para armazenamento seguro de senhas.
-
-👤 Gestão de Conta (Área do Assinante)
-[x] Fluxo de Autenticação Completo: Sistema de Login e Cadastro de assinantes com validação em tempo real.
-
-[x] Painel de Perfil (Self-Service): Interface para o usuário atualizar nome de exibição e senha de forma independente.
-
-[x] Encerramento de Conta (Exclusão Segura): Funcionalidade de exclusão permanente com dupla confirmação de identidade (Prompt de Login), garantindo a autonomia do usuário sobre seus dados.
-
-🎮 Experiência do Usuário (UX)
-[x] Modo "Surpreenda-me" (Shuffle): Algoritmo de seleção aleatória que reproduz um desenho instantaneamente, simulando a troca de canais em TVs analógicas.
-
-[x] Notificações Toast: Sistema de feedback visual moderno para confirmação de todas as ações (Login, Cadastro, Edição, Exclusão).
-
-[x] Curadoria por Décadas: Agrupamento dinâmico que organiza o catálogo cronologicamente (Anos 60, 70, 80, 90).
-
-[x] Busca Inteligente: Filtro em tempo real via JavaScript que percorre títulos e sinopses instantaneamente.
-
-🔐 Administração
-[x] Painel Administrativo: Interface protegida por níveis de acesso para gestão (CRUD) do catálogo de desenhos.
-
-[x] Player Híbrido: Suporte inteligente para embeds do YouTube e arquivos MP4 diretos.
-
-🛠️ Tecnologias Utilizadas
-Frontend: HTML5, CSS3 (Modern UI/Responsive), JavaScript (ES6+ / Fetch API).
-
-Backend: PHP 8.x (Arquitetura de API JSON / Sessões Nativas).
-
-Database: MySQL (Hospedado no Aiven Cloud).
-
-Cloud & Integrações: Cloudinary API (Imagens), cURL (PHP), Render (PaaS).
-
-🚀 Fluxo de Dados (Mídia e Cadastro)
-Upload: O ADM faz upload de uma capa; o Backend PHP envia via cURL para o Cloudinary.
-
-Persistência: O Cloudinary retorna uma URL HTTPS otimizada que é salva no banco Aiven.
-
-Segurança: Ao cadastrar ou editar conta, os dados sensíveis passam por sanitização e hashing antes de atingirem a camada de dados.
-
-Consumo: O Frontend consome os endpoints JSON e renderiza a interface de forma assíncrona.
-
-🚀 Próximos Passos
-[ ] Sistema de Favoritos: Permitir que o usuário logado salve uma lista personalizada de desenhos favoritos.
-
-[ ] Autenticação JWT: Migrar para JSON Web Tokens para maior escalabilidade da API.
-
-[ ] PWA (Progressive Web App): Tornar a plataforma instalável em dispositivos móveis.
-
-[ ] Efeito CRT/VHS: Filtro visual opcional para aumentar a imersão na estética dos anos 80/90.
-
-🧪 Acesso ao Projeto
-O projeto está em produção e pode ser acessado pelo link abaixo:
-
-👉 Assistir Desenhos Antigos
+🔗 **Acesse o projeto:**
 
 https://streaming-desenhos-antigos.onrender.com/
 
-© 2026 — Desenvolvido por André Waldige
-Software Engineer | Full Stack Developer | AI Specialist
+> A disponibilidade da demonstração depende do estado atual do serviço de hospedagem.
+
+---
+
+## ✨ Funcionalidades
+
+### 🎬 Catálogo de Desenhos
+
+* Exibição organizada dos desenhos cadastrados.
+* Consulta de informações dos títulos.
+* Busca de conteúdo, conforme implementada na aplicação.
+* Organização do catálogo para facilitar a navegação.
+
+### 👤 Contas de Usuário
+
+* Recursos de cadastro e autenticação, conforme disponíveis na versão atual.
+* Integração das funcionalidades de usuário com o backend.
+
+### ⚙️ Gerenciamento de Conteúdo
+
+* Operações de gerenciamento dos registros do catálogo, conforme implementadas.
+* Integração entre a interface e os dados armazenados.
+* Organização dos recursos administrativos disponíveis.
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+| Tecnologia     | Utilização                                                |
+| -------------- | --------------------------------------------------------- |
+| **HTML5**      | Estrutura das páginas                                     |
+| **CSS3**       | Estilização e apresentação visual                         |
+| **JavaScript** | Interatividade e comunicação com a aplicação              |
+| **PHP**        | Processamento no servidor                                 |
+| **MySQL**      | Armazenamento e consulta de dados                         |
+| **Cloudinary** | Armazenamento de imagens, conforme integração configurada |
+| **Render**     | Hospedagem da aplicação, conforme implantação atual       |
+| **Aiven**      | Serviço de banco de dados, conforme configuração atual    |
+
+---
+
+## 🏗️ Arquitetura da Aplicação
+
+O projeto combina diferentes componentes:
+
+* **Frontend:** interface utilizada pelo visitante.
+* **Backend:** processamento das requisições e comunicação com o banco de dados.
+* **Banco de dados:** persistência das informações do catálogo e dos demais registros.
+* **Serviços externos:** recursos de hospedagem e armazenamento de imagens, conforme a configuração implantada.
+
+---
+
+## 📂 Estrutura do Projeto
+
+A estrutura principal do repositório inclui:
+
+```text
+streaming-desenhos-antigos/
+├── api/
+├── imagens/
+├── index.html
+├── script.js
+├── style.css
+├── Dockerfile
+├── banco.sql
+├── desenhosantigos.mwb
+└── README.md
+```
+
+### Principais arquivos e diretórios
+
+* **`api/`** — arquivos relacionados ao backend e aos endpoints da aplicação.
+* **`imagens/`** — imagens utilizadas pelo projeto.
+* **`index.html`** — estrutura principal da interface.
+* **`script.js`** — interações e funcionalidades do frontend.
+* **`style.css`** — estilos visuais da aplicação.
+* **`Dockerfile`** — configuração de construção de imagem Docker, se utilizada no processo de implantação.
+* **`banco.sql`** — script SQL relacionado à estrutura do banco de dados.
+* **`desenhosantigos.mwb`** — arquivo do modelo de dados.
+
+> Confira a árvore de arquivos no GitHub antes de publicar esta seção, pois a estrutura pode mudar conforme a evolução do projeto.
+
+---
+
+## 🚀 Como Executar Localmente
+
+### 1. Clonar o repositório
+
+```bash
+git clone https://github.com/awaldige/streaming-desenhos-antigos.git
+```
+
+### 2. Entrar na pasta
+
+```bash
+cd streaming-desenhos-antigos
+```
+
+### 3. Preparar o ambiente
+
+Instale e configure um ambiente compatível com as tecnologias utilizadas, incluindo PHP, servidor web e MySQL.
+
+### 4. Configurar o banco de dados
+
+* Crie um banco de dados MySQL local.
+* Verifique o arquivo `banco.sql` e importe a estrutura e os dados necessários.
+* Configure as credenciais de conexão conforme o arquivo utilizado pelo backend.
+
+### 5. Configurar o backend
+
+Consulte os arquivos dentro de `api/` para identificar o ponto de entrada da aplicação, as rotas e as configurações necessárias.
+
+Ajuste também as URLs utilizadas pelo frontend para apontar para o ambiente local.
+
+### 6. Executar o projeto
+
+Inicie o servidor web, o backend e o banco de dados conforme a configuração da aplicação.
+
+> As etapas exatas dependem das instruções de inicialização presentes no backend. Não compartilhe credenciais ou senhas no repositório.
+
+---
+
+## 🧠 Destaques Técnicos
+
+* Integração entre frontend e backend.
+* Desenvolvimento de endpoints para comunicação entre componentes.
+* Persistência de informações em banco de dados relacional.
+* Organização de recursos por meio de uma API.
+* Integração com serviços externos, conforme a configuração atual.
+* Separação entre interface, processamento e armazenamento de dados.
+
+---
+
+## 🔮 Possíveis Melhorias Futuras
+
+* Aprimoramento dos filtros e da pesquisa.
+* Melhorias de acessibilidade e responsividade.
+* Otimização do carregamento de imagens.
+* Melhorias de monitoramento e tratamento de erros.
+* Ampliação dos recursos administrativos.
+* Testes automatizados para os principais fluxos.
+* Documentação técnica dos endpoints.
+
+*Os itens desta seção são sugestões de evolução, não funcionalidades garantidas da versão atual.*
+
+---
+
+## 🎯 Objetivo do Projeto
+
+O **Streaming Desenhos Antigos** foi desenvolvido como projeto de portfólio para demonstrar conhecimentos em desenvolvimento web Full Stack, integração entre componentes, persistência de dados e organização de aplicações web.
+
+---
+
+## 👨‍💻 Autor
+
+**André Waldige**
+
+Desenvolvedor Full Stack — **AW TECHNOLOGY**
+
+GitHub: https://github.com/awaldige
+
+---
+
+## 📄 Licença
+
+Consulte o arquivo de licença do repositório, caso disponível, para verificar as condições de uso e distribuição do projeto.
