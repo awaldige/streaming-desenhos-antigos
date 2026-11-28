@@ -1,0 +1,13 @@
+﻿# Configuracao privada
+api/config.local.php
+config.local.php
+
+# Backups locais
+*.backup
+*.bak
+*.backup-*
+*.backup.*
+
+# Arquivos do Git
+.git
+.gitignore
