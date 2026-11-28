@@ -4,6 +4,10 @@
 $configPath = __DIR__ . '/config.local.php';
 
 if (!is_file($configPath)) {
+    $configPath = '/etc/secrets/config.local.php';
+}
+
+if (!is_file($configPath)) {
     http_response_code(500);
     exit('Configuração do banco de dados indisponível.');
 }
