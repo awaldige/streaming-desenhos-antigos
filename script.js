@@ -36,30 +36,52 @@ function fecharModalPerfil() {
 // LOGIN
 document.getElementById("formLogin").onsubmit = async (e) => {
     e.preventDefault();
+
     const formData = new FormData(e.target);
+
     try {
-        const res = await fetch("api/login.php", { method: "POST", body: formData });
+        const res = await fetch("api/login.php", {
+            method: "POST",
+            body: formData
+        });
+
         const dados = await res.json();
+
         if (dados.sucesso) {
             csrfToken = dados.csrfToken || "";
             usuarioLogado.isAdmin = dados.isAdmin;
             usuarioLogado.estaAutenticado = true;
             usuarioLogado.nome = dados.nome;
             usuarioLogado.login = document.getElementById("login_user").value.trim();
+
             aplicarPermissoes();
             fecharModalLogin();
+
             document.getElementById("btnLogar").innerText = `Perfil: ${dados.nome}`;
             document.getElementById("btnSair").style.display = "block";
-            renderizarCards(listaOriginal);
-            mostrarNotificacao(dados.isAdmin ? "Modo Administrador Ativado! Ã°Å¸â€â€œ" : `OlÃƒÂ¡, ${dados.nome}! Ã°Å¸ÂÂ¿`);
-        } else if (dados.status === "nao_encontrado") {
-            if (confirm("UsuÃƒÂ¡rio nÃƒÂ£o encontrado. Criar conta?")) {
-                fecharModalLogin(); abrirModalCadastro();
-            }
-        } else { alert(dados.erro); }
-    } catch (erro) { alert("Erro ao conectar com o servidor."); }
-};
 
+            renderizarCards(listaOriginal);
+
+            mostrarNotificacao(
+                dados.isAdmin
+                    ? "Modo Administrador Ativado!"
+                    : `Olá, ${dados.nome}!`
+            );
+
+        } else if (dados.status === "nao_encontrado") {
+            if (confirm("Usuário não encontrado. Criar conta?")) {
+                fecharModalLogin();
+                abrirModalCadastro();
+            }
+        } else {
+            alert(dados.erro || "Não foi possível realizar o login.");
+        }
+
+    } catch (erro) {
+        console.error("Erro no processo de login:", erro);
+        alert("Ocorreu um erro ao processar o login. Consulte o console para detalhes.");
+    }
+};
 // REGISTRO E GESTÃƒÆ’O DE CONTA (Mantenha como vocÃƒÂª jÃƒÂ¡ tem...)
 document.getElementById("formRegistro").onsubmit = async (e) => {
     e.preventDefault();
@@ -212,7 +234,7 @@ async function fazerLogout() {
         const dados = await resposta.json();
 
         if (!resposta.ok || !dados.sucesso) {
-            throw new Error("NÃƒÂ£o foi possÃƒÂ­vel encerrar a sessÃƒÂ£o.");
+            throw new Error(dados.erro || "Não foi possível encerrar a sessão.");
         }
 
         csrfToken = "";
@@ -230,14 +252,13 @@ async function fazerLogout() {
         document.getElementById("btnSair").style.display = "none";
 
         renderizarCards(listaOriginal);
-        mostrarNotificacao("SessÃƒÂ£o encerrada.");
+        mostrarNotificacao("Sessão encerrada.");
 
     } catch (erro) {
         console.error("Erro no logout:", erro);
-        alert("NÃƒÂ£o foi possÃƒÂ­vel encerrar a sessÃƒÂ£o no servidor.");
+        alert("Não foi possível encerrar a sessão no servidor.");
     }
 }
-
 async function restaurarSessao() {
     try {
         const resposta = await fetch("api/me.php", {
