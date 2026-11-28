@@ -1,180 +1,181 @@
-# 📺 Streaming Desenhos Antigos
+# Desenhos Antigos Streaming
 
-Plataforma web desenvolvida para apresentar e organizar um catálogo de desenhos animados clássicos, combinando uma interface intuitiva com recursos de consulta e gerenciamento de conteúdo.
+Plataforma web para explorar desenhos animados clássicos, com uma experiência de navegação inspirada nos serviços modernos de streaming.
 
-O projeto foi desenvolvido com tecnologias web e integra frontend, backend e banco de dados, servindo como demonstração prática de desenvolvimento Full Stack.
+**Demonstração:** https://streaming-desenhos-antigos.onrender.com/
 
----
+Desenvolvido como projeto de portfólio da **AW TECHNOLOGY**, o sistema reúne catálogo de desenhos, pesquisa, reprodução de vídeos e gerenciamento de conteúdo.
 
-## 🌐 Demonstração Online
+## Funcionalidades
 
-🔗 **Acesse o projeto:**
+- Catálogo organizado por décadas.
+- Cards com imagens e informações dos desenhos.
+- Banner dinâmico com detalhes do desenho selecionado.
+- Pesquisa por nome e descrição.
+- Seleção do resultado pelo botão de pesquisa ou tecla Enter.
+- Player de vídeo com indicador de carregamento.
+- Interface responsiva.
+- Animações e efeitos visuais.
+- Cadastro e autenticação de usuários.
+- Gerenciamento de perfil e conta.
+- Área administrativa para gerenciamento do catálogo.
+- Cadastro, edição e exclusão de desenhos.
+- Proteção CSRF nas operações administrativas.
 
-https://streaming-desenhos-antigos.onrender.com/
+## Tecnologias
 
-> A disponibilidade da demonstração depende do estado atual do serviço de hospedagem.
+| Tecnologia | Utilização |
+|---|---|
+| HTML5 | Estrutura da aplicação |
+| CSS3 | Estilização e responsividade |
+| JavaScript | Interações e funcionalidades |
+| PHP 8.2 | Backend e API |
+| MySQL | Banco de dados |
+| MySQLi | Comunicação com o banco |
+| Docker | Ambiente com Apache e PHP |
+| Render | Hospedagem da demonstração |
+| Aiven | Banco de dados do ambiente hospedado |
 
----
-
-## ✨ Funcionalidades
-
-### 🎬 Catálogo de Desenhos
-
-* Exibição organizada dos desenhos cadastrados.
-* Consulta de informações dos títulos.
-* Busca de conteúdo, conforme implementada na aplicação.
-* Organização do catálogo para facilitar a navegação.
-
-### 👤 Contas de Usuário
-
-* Recursos de cadastro e autenticação, conforme disponíveis na versão atual.
-* Integração das funcionalidades de usuário com o backend.
-
-### ⚙️ Gerenciamento de Conteúdo
-
-* Operações de gerenciamento dos registros do catálogo, conforme implementadas.
-* Integração entre a interface e os dados armazenados.
-* Organização dos recursos administrativos disponíveis.
-
----
-
-## 🛠️ Tecnologias Utilizadas
-
-| Tecnologia     | Utilização                                                |
-| -------------- | --------------------------------------------------------- |
-| **HTML5**      | Estrutura das páginas                                     |
-| **CSS3**       | Estilização e apresentação visual                         |
-| **JavaScript** | Interatividade e comunicação com a aplicação              |
-| **PHP**        | Processamento no servidor                                 |
-| **MySQL**      | Armazenamento e consulta de dados                         |
-| **Cloudinary** | Armazenamento de imagens, conforme integração configurada |
-| **Render**     | Hospedagem da aplicação, conforme implantação atual       |
-| **Aiven**      | Serviço de banco de dados, conforme configuração atual    |
-
----
-
-## 🏗️ Arquitetura da Aplicação
-
-O projeto combina diferentes componentes:
-
-* **Frontend:** interface utilizada pelo visitante.
-* **Backend:** processamento das requisições e comunicação com o banco de dados.
-* **Banco de dados:** persistência das informações do catálogo e dos demais registros.
-* **Serviços externos:** recursos de hospedagem e armazenamento de imagens, conforme a configuração implantada.
-
----
-
-## 📂 Estrutura do Projeto
-
-A estrutura principal do repositório inclui:
+## Estrutura do projeto
 
 ```text
 streaming-desenhos-antigos/
 ├── api/
+│   ├── cadastrar.php
+│   ├── cadastrar_desenho.php
+│   ├── conexao.php
+│   ├── conexao_nova.php
+│   ├── config.local.php.example
+│   ├── desenhos.php
+│   ├── editar_desenho.php
+│   ├── excluir_desenho.php
+│   ├── gestao_conta.php
+│   ├── login.php
+│   ├── logout.php
+│   ├── me.php
+│   └── sessao.php
 ├── imagens/
+├── .gitignore
+├── banco.sql
+├── Dockerfile
 ├── index.html
 ├── script.js
 ├── style.css
-├── Dockerfile
-├── banco.sql
-├── desenhosantigos.mwb
 └── README.md
 ```
 
-### Principais arquivos e diretórios
+## Requisitos
 
-* **`api/`** — arquivos relacionados ao backend e aos endpoints da aplicação.
-* **`imagens/`** — imagens utilizadas pelo projeto.
-* **`index.html`** — estrutura principal da interface.
-* **`script.js`** — interações e funcionalidades do frontend.
-* **`style.css`** — estilos visuais da aplicação.
-* **`Dockerfile`** — configuração de construção de imagem Docker, se utilizada no processo de implantação.
-* **`banco.sql`** — script SQL relacionado à estrutura do banco de dados.
-* **`desenhosantigos.mwb`** — arquivo do modelo de dados.
+- PHP 8.2 ou superior.
+- MySQL.
+- Extensão PHP `mysqli`.
+- Extensão PHP `mbstring`.
+- Navegador atualizado.
 
-> Confira a árvore de arquivos no GitHub antes de publicar esta seção, pois a estrutura pode mudar conforme a evolução do projeto.
-
----
-
-## 🚀 Como Executar Localmente
+## Configuração local
 
 ### 1. Clonar o repositório
 
 ```bash
 git clone https://github.com/awaldige/streaming-desenhos-antigos.git
-```
-
-### 2. Entrar na pasta
-
-```bash
 cd streaming-desenhos-antigos
 ```
 
-### 3. Preparar o ambiente
+### 2. Configurar o banco de dados
 
-Instale e configure um ambiente compatível com as tecnologias utilizadas, incluindo PHP, servidor web e MySQL.
+Crie um banco de dados MySQL e importe o arquivo `banco.sql` para criar a estrutura necessária.
 
-### 4. Configurar o banco de dados
+### 3. Configurar a conexão
 
-* Crie um banco de dados MySQL local.
-* Verifique o arquivo `banco.sql` e importe a estrutura e os dados necessários.
-* Configure as credenciais de conexão conforme o arquivo utilizado pelo backend.
+Copie o arquivo de exemplo:
 
-### 5. Configurar o backend
+```text
+api/config.local.php.example
+```
 
-Consulte os arquivos dentro de `api/` para identificar o ponto de entrada da aplicação, as rotas e as configurações necessárias.
+Crie uma cópia com o nome:
 
-Ajuste também as URLs utilizadas pelo frontend para apontar para o ambiente local.
+```text
+api/config.local.php
+```
 
-### 6. Executar o projeto
+Preencha os dados da conexão do seu ambiente local. Exemplo:
 
-Inicie o servidor web, o backend e o banco de dados conforme a configuração da aplicação.
+```php
+<?php
+return [
+    'host' => '127.0.0.1',
+    'port' => 3306,
+    'database' => 'NOME_DO_BANCO',
+    'username' => 'USUARIO_DO_BANCO',
+    'password' => 'SUA_SENHA',
+    'ssl' => false,
+];
+```
 
-> As etapas exatas dependem das instruções de inicialização presentes no backend. Não compartilhe credenciais ou senhas no repositório.
+**Importante:** o arquivo `api/config.local.php` contém dados privados de conexão e não deve ser enviado ao GitHub.
 
----
+Em ambientes de hospedagem, configure os dados fornecidos pelo provedor e habilite SSL quando exigido.
 
-## 🧠 Destaques Técnicos
+### 4. Iniciar o servidor local
 
-* Integração entre frontend e backend.
-* Desenvolvimento de endpoints para comunicação entre componentes.
-* Persistência de informações em banco de dados relacional.
-* Organização de recursos por meio de uma API.
-* Integração com serviços externos, conforme a configuração atual.
-* Separação entre interface, processamento e armazenamento de dados.
+Na pasta do projeto, execute:
 
----
+```bash
+php -S localhost:8000
+```
 
-## 🔮 Possíveis Melhorias Futuras
+Acesse no navegador:
 
-* Aprimoramento dos filtros e da pesquisa.
-* Melhorias de acessibilidade e responsividade.
-* Otimização do carregamento de imagens.
-* Melhorias de monitoramento e tratamento de erros.
-* Ampliação dos recursos administrativos.
-* Testes automatizados para os principais fluxos.
-* Documentação técnica dos endpoints.
+```text
+http://localhost:8000
+```
 
-*Os itens desta seção são sugestões de evolução, não funcionalidades garantidas da versão atual.*
+## API e gerenciamento
 
----
+| Arquivo | Responsabilidade |
+|---|---|
+| `desenhos.php` | Consulta o catálogo de desenhos |
+| `cadastrar.php` | Cadastro de usuários |
+| `login.php` | Autenticação de usuários |
+| `logout.php` | Encerramento da sessão |
+| `me.php` | Consulta da sessão atual |
+| `sessao.php` | Controle de sessão, permissões e proteção CSRF |
+| `cadastrar_desenho.php` | Cadastro de desenhos |
+| `editar_desenho.php` | Edição de desenhos |
+| `excluir_desenho.php` | Exclusão de desenhos |
+| `gestao_conta.php` | Gerenciamento de dados e conta do usuário |
 
-## 🎯 Objetivo do Projeto
+## Segurança
 
-O **Streaming Desenhos Antigos** foi desenvolvido como projeto de portfólio para demonstrar conhecimentos em desenvolvimento web Full Stack, integração entre componentes, persistência de dados e organização de aplicações web.
+O projeto utiliza medidas de proteção, incluindo:
 
----
+- Arquivo de configuração local separado do código versionado.
+- `.gitignore` para evitar o envio de configurações privadas e arquivos temporários.
+- Consultas preparadas para operações com o banco de dados.
+- Controle de sessões e permissões de usuários.
+- Validação de acesso administrativo.
+- Proteção CSRF nas operações administrativas.
+- Tratamento de erros de conexão sem exibir detalhes internos ao visitante.
 
-## 👨‍💻 Autor
+## Objetivo do projeto
+
+O Desenhos Antigos Streaming foi desenvolvido como projeto de portfólio da AW TECHNOLOGY, demonstrando a aplicação de tecnologias de desenvolvimento web na construção de uma plataforma de catálogo e reprodução de vídeos.
+
+O projeto reúne interface moderna, organização de conteúdo, recursos de pesquisa, autenticação e gerenciamento administrativo.
+
+## Autor
 
 **André Waldige**
 
-Desenvolvedor Full Stack — **AW TECHNOLOGY**
+**AW TECHNOLOGY**
 
 GitHub: https://github.com/awaldige
 
----
+Portfólio: https://andre-waldige.vercel.app/
 
-## 📄 Licença
+## Licença e direitos autorais
 
-Consulte o arquivo de licença do repositório, caso disponível, para verificar as condições de uso e distribuição do projeto.
+Projeto desenvolvido para fins de estudo, demonstração e portfólio.
+
+Os direitos autorais de desenhos, personagens, imagens, vídeos e demais conteúdos de terceiros pertencem aos respectivos titulares.

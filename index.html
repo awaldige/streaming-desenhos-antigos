@@ -10,12 +10,77 @@
 </head>
 <body>
 
-<header>
-    <h1>📺 Desenhos Antigos</h1>
-    <div id="auth-controls" style="display: flex; align-items: center; gap: 10px;">
-        <button id="btnLogar" onclick="usuarioLogado.estaAutenticado ? abrirModalPerfil() : abrirModalLogin()">Entrar 🔑</button>
-        <button id="btnSair" onclick="fazerLogout()" style="display:none;">Sair</button>
+<div id="intro-screen" aria-label="Desenhos Antigos" role="presentation">
+    <div class="intro-content">
+        <div class="intro-logo">
+            <span class="intro-mark">▶</span>
+            <span class="intro-title">DESENHOS</span>
+            <span class="intro-subtitle">ANTIGOS</span>
+        </div>
+        <div class="intro-line"></div>
+        <p class="intro-tagline">UMA VIAGEM PELA NOSTALGIA</p>
     </div>
+</div>
+
+<header class="site-header">
+
+    <a href="#" class="brand" aria-label="Desenhos Antigos - início">
+        <span class="brand-mark">▶</span>
+        <span class="brand-text">
+            <strong>DESENHOS</strong>
+            <small>ANTIGOS</small>
+        </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Navegação principal">
+    <a href="#secoes-decadas" class="nav-link">Explorar</a>
+</nav>
+
+    <div class="header-tools">
+    <section id="busca-container">
+    <div class="search-field">
+        <input type="text" id="inputBusca"
+            placeholder="Buscar desenhos..."
+            oninput="filtrarDesenhos()"
+            onkeydown="if(event.key === 'Enter') selecionarResultadoBusca()">
+
+        <button type="button" id="btnBuscarDesenho"
+            aria-label="Pesquisar desenho"
+            onclick="selecionarResultadoBusca()">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                <path d="m16 16 5 5"></path>
+            </svg>
+        </button>
+    </div>
+</section>
+
+    <button id="btnAleatorio" type="button"
+        onclick="assistirAlgoAleatorio()">
+        🎲 Surpreenda-me
+    </button>
+</div>
+<div id="auth-controls" class="auth-controls">
+
+        <button
+            type="button"
+            id="btnLogar"
+            class="profile-button"
+            onclick="usuarioLogado.estaAutenticado ? abrirModalPerfil() : abrirModalLogin()">
+            Entrar
+        </button>
+
+        <button
+            type="button"
+            id="btnSair"
+            class="logout-button"
+            onclick="fazerLogout()"
+            style="display:none;">
+            Sair
+        </button>
+
+    </div>
+
 </header>
 
 <section id="banner">
@@ -32,12 +97,6 @@
 </section>
 
 <div class="controles-container">
-    <section id="busca-container">
-        <input type="text" id="inputBusca" placeholder="🔍 O que você quer assistir hoje?" oninput="filtrarDesenhos()">
-    </section>
-    
-    <button id="btnAleatorio" onclick="assistirAlgoAleatorio()">🎲 Surpreenda-me</button>
-
     <button id="btnAbrirModal" class="admin-only" onclick="abrirModal()">➕ Novo Desenho</button>
 </div>
 
@@ -160,8 +219,28 @@
 
 <div id="toast" style="display:none;"></div>
 
-<footer style="text-align: center; padding: 40px; color: #555; font-size: 0.9rem;">
-    <p>&copy; 2026 Desenhos Antigos Streaming - André Waldige</p>
+<footer class="site-footer">
+    <div class="footer-content">
+        <a href="#" class="footer-brand" aria-label="Desenhos Antigos - inicio">
+            <span class="footer-brand-mark">▶</span>
+            <span class="footer-brand-text">
+                <strong>DESENHOS</strong>
+                <small>ANTIGOS</small>
+            </span>
+        </a>
+
+        <p class="footer-tagline">UMA VIAGEM PELA NOSTALGIA</p>
+
+        <div class="footer-divider"></div>
+
+        <p class="footer-copyright">
+            &copy; 2026 Desenhos Antigos Streaming. Todos os direitos reservados.
+        </p>
+
+        <p class="footer-credit">
+            Desenvolvido por <strong>AW TECHNOLOGY</strong>
+        </p>
+    </div>
 </footer>
 
 <script src="script.js"></script>

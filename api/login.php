@@ -1,68 +1,138 @@
 <?php
-// 1. Impede que qualquer erro de texto suje o JSON
-ini_set('display_errors', 0);
-error_reporting(E_ALL);
-ob_start(); // Inicia o buffer para capturar qualquer lixo de saída
+
 header("Content-Type: application/json; charset=utf-8");
 
-// --- CONFIGURAÇÃO AIVEN ---
-$host = "mysql-63c6648-streaming-desenhos.j.aivencloud.com";
-$port = 28840;
-$user = "avnadmin";
-$pass = "AVNS_y1R_KaHJC0qp4VAHb_k"; 
-$dbname = "defaultdb";
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    header("Allow: POST");
+    http_response_code(405);
 
-$conn = mysqli_init();
-mysqli_ssl_set($conn, NULL, NULL, NULL, NULL, NULL);
-$conectar = @mysqli_real_connect($conn, $host, $user, $pass, $dbname, $port, NULL, MYSQLI_CLIENT_SSL);
-
-if (!$conectar) {
-    ob_clean(); // Limpa o buffer
-    echo json_encode(["sucesso" => false, "erro" => "Erro de conexão Cloud"]);
-    exit;
-}
-
-// Captura os dados do POST (o JS envia 'login' e 'senha')
-$login_digitado = $_POST['login'] ?? '';
-$senha_digitada = $_POST['senha'] ?? '';
-
-if (empty($login_digitado) || empty($senha_digitada)) {
-    ob_clean();
-    echo json_encode(["sucesso" => false, "erro" => "Preencha todos os campos"]);
-    exit;
-}
-
-$stmt = $conn->prepare("SELECT id_usuario, login, senha, nivel FROM usuarios WHERE login = ?");
-$stmt->bind_param("s", $login_digitado);
-$stmt->execute();
-$resultado = $stmt->get_result()->fetch_assoc();
-
-if ($resultado) {
-    // Verifica a senha (aceita hash ou texto puro para facilitar seu teste atual)
-    $senha_valida = password_verify($senha_digitada, $resultado['senha']) || ($senha_digitada === $resultado['senha']);
-    
-    if ($senha_valida) {
-        ob_clean(); // Garante que NADA saiu antes do JSON
-        echo json_encode([
-            "sucesso" => true,
-            "status" => "logado", 
-            "isAdmin" => ($resultado['nivel'] === 'admin'),
-            "nome" => $resultado['login']
-        ]);
-    } else {
-        ob_clean();
-        echo json_encode(["sucesso" => false, "erro" => "Senha incorreta"]);
-    }
-} else {
-    ob_clean();
     echo json_encode([
-        "sucesso" => false, 
-        "status" => "nao_encontrado", 
-        "erro" => "Usuário não encontrado."
-    ]);
+        "sucesso" => false,
+        "erro" => "Método não permitido."
+    ], JSON_UNESCAPED_UNICODE);
+
+    exit;
 }
 
-$stmt->close();
-$conn->close();
-ob_end_flush(); // Envia o JSON limpo
-?>
+require_once __DIR__ . "/sessao.php";
+require_once __DIR__ . "/conexao.php";
+
+/** @var mysqli $conn */
+
+try {
+    $login = trim($_POST["login"] ?? "");
+    $senha = $_POST["senha"] ?? "";
+
+    if ($login === "" || $senha === "") {
+        http_response_code(400);
+
+        echo json_encode([
+            "sucesso" => false,
+            "erro" => "Preencha todos os campos."
+        ]);
+
+        exit;
+    }
+
+    $stmt = $conn->prepare(
+        "SELECT id_usuario, nome, login, senha, nivel
+         FROM usuarios
+         WHERE login = ?
+         LIMIT 1"
+    );
+
+    $stmt->bind_param("s", $login);
+    $stmt->execute();
+
+    $usuario = $stmt->get_result()->fetch_assoc();
+
+    $stmt->close();
+
+    if (!$usuario) {
+        http_response_code(401);
+
+        echo json_encode([
+            "sucesso" => false,
+            "status" => "nao_encontrado",
+            "erro" => "Usuário não encontrado."
+        ]);
+
+        exit;
+    }
+
+    $senhaArmazenada = $usuario["senha"];
+
+    // Primeiro tenta validar uma senha protegida por hash.
+    $senhaValida = password_verify($senha, $senhaArmazenada);
+
+    // Compatibilidade temporária com senhas antigas em texto puro.
+    if (!$senhaValida && hash_equals($senhaArmazenada, $senha)) {
+        $novoHash = password_hash($senha, PASSWORD_DEFAULT);
+
+        $atualizar = $conn->prepare(
+            "UPDATE usuarios SET senha = ? WHERE id_usuario = ?"
+        );
+
+        $atualizar->bind_param(
+            "si",
+            $novoHash,
+            $usuario["id_usuario"]
+        );
+
+        $executado = $atualizar->execute();
+
+        if (!$executado || $atualizar->affected_rows !== 1) {
+            $atualizar->close();
+            throw new RuntimeException("Falha ao atualizar senha.");
+        }
+
+        $atualizar->close();
+        $senhaValida = true;
+    }
+
+    if (!$senhaValida) {
+        http_response_code(401);
+
+        echo json_encode([
+            "sucesso" => false,
+            "erro" => "Senha incorreta."
+        ]);
+
+        exit;
+    }
+
+    // Renova o identificador para evitar session fixation.
+    session_regenerate_id(true);
+
+    // Gera um novo token CSRF para a sessão autenticada.
+    unset($_SESSION["csrf_token"]);
+
+    $_SESSION["usuario_id"] = (int) $usuario["id_usuario"];
+    $_SESSION["usuario_login"] = $usuario["login"];
+    $_SESSION["usuario_nome"] = $usuario["nome"];
+    $_SESSION["usuario_nivel"] = $usuario["nivel"] ?? "assinante";
+
+    echo json_encode([
+        "sucesso" => true,
+        "status" => "logado",
+        "isAdmin" => ($_SESSION["usuario_nivel"] === "admin"),
+        "nome" => $usuario["nome"],
+        "login" => $usuario["login"],
+        "csrfToken" => obterTokenCsrf()
+    ], JSON_UNESCAPED_UNICODE);
+
+} catch (Throwable $e) {
+    error_log("Erro no login: " . $e->getMessage());
+
+    http_response_code(500);
+
+    echo json_encode([
+        "sucesso" => false,
+        "erro" => "Não foi possível realizar o login."
+    ], JSON_UNESCAPED_UNICODE);
+
+} finally {
+    if (isset($conn) && $conn instanceof mysqli) {
+        $conn->close();
+    }
+}

@@ -1,0 +1,22 @@
+﻿# Configuracoes locais e segredos
+.env
+.env.*
+!.env.example
+api/config.local.php
+
+# Certificados e chaves privadas
+*.pem
+*.key
+
+# Arquivos temporarios
+*.log
+*.tmp
+*.backup
+*.bak
+
+# Backups locais
+*.backup-*
+*.backup.*
+
+# Testes locais que nao devem ser publicados
+api/teste_conexao.php
