@@ -8,5 +8,6 @@ COPY . /var/www/html/
 
 # Ajusta permissões
 RUN chown -R www-data:www-data /var/www/html/
+RUN usermod -a -G 1000 www-data
 
 EXPOSE 80
