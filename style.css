@@ -372,3 +372,2757 @@ body.is-admin button#btnAbrirModal.admin-only { display: block !important; }
     .controles-container { justify-content: center; }
     .modal-content { padding: 30px 20px; width: 95%; }
 }
+
+/* ==========================================
+   10. REFINAMENTO VISUAL - ESTILO STREAMING
+   ========================================== */
+
+/* Cabeçalho */
+header {
+    background: rgba(10, 10, 10, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 16px 4%;
+    z-index: 100;
+}
+
+header h1 {
+    color: #e50914;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -1.2px;
+}
+
+/* Banner principal */
+#banner {
+    height: 78vh;
+    min-height: 500px;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+#banner::before {
+    background:
+        linear-gradient(to right, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.48) 48%, transparent 100%),
+        linear-gradient(to top, #141414 0%, transparent 55%);
+}
+
+#banner-info {
+    max-width: 650px;
+    padding-top: 35px;
+}
+
+#banner-titulo {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.05;
+    font-weight: 900;
+    letter-spacing: -1.8px;
+    text-shadow: 0 3px 18px rgba(0, 0, 0, 0.7);
+}
+
+#banner-desc {
+    max-width: 580px;
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: #eeeeee;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+#btnAssistir {
+    padding: 13px 25px;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#btnAssistir:hover {
+    background: #ff2631;
+    transform: translateY(-2px);
+}
+
+/* Barra de busca e controles */
+.controles-container {
+    padding: 18px 4%;
+    gap: 14px;
+}
+
+#busca-container input {
+    border-radius: 5px;
+    border: 1px solid #555;
+    background: rgba(35, 35, 35, 0.95);
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+#busca-container input:focus {
+    border-color: #e50914;
+    background: #242424;
+    outline: none;
+}
+
+/* Categorias e fileiras */
+.categoria {
+    margin: 34px 4% 14px;
+    padding-left: 12px;
+    border-left-width: 4px;
+    font-size: 1.55rem;
+    letter-spacing: -0.4px;
+}
+
+.linha {
+    gap: 18px;
+    padding: 12px 4% 24px;
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+}
+
+.linha::-webkit-scrollbar {
+    height: 7px;
+}
+
+.linha::-webkit-scrollbar-track {
+    background: #202020;
+    border-radius: 10px;
+}
+
+.linha::-webkit-scrollbar-thumb {
+    background: #454545;
+    border-radius: 10px;
+}
+
+.linha:hover::-webkit-scrollbar-thumb {
+    background: #e50914;
+}
+
+/* Cards */
+.card {
+    flex: 0 0 210px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #202020;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    scroll-snap-align: start;
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.card:hover {
+    transform: scale(1.045) translateY(-4px);
+    z-index: 5;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    transition: filter 0.28s ease;
+}
+
+.card:hover img {
+    filter: brightness(0.78);
+}
+
+.card .info {
+    padding: 30px 12px 12px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.96), rgba(0, 0, 0, 0.68) 65%, transparent);
+    min-height: 85px;
+}
+
+.card h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.card .info p {
+    margin-top: 5px;
+    color: #c5c5c5;
+    font-size: 0.82rem;
+}
+
+/* Ações administrativas dos cards */
+.card .acoes {
+    display: flex;
+    gap: 8px;
+    margin-top: 9px;
+}
+
+.card .acoes button {
+    min-width: 32px;
+    min-height: 30px;
+    border-radius: 4px;
+    padding: 5px 9px;
+    cursor: pointer;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    header {
+        padding: 13px 4%;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    #banner {
+        height: 62vh;
+        min-height: 410px;
+        padding: 0 5%;
+        background-position: center;
+    }
+
+    #banner-info {
+        max-width: 90%;
+        padding-top: 20px;
+    }
+
+    #banner-titulo {
+        font-size: 2.35rem;
+    }
+
+    #banner-desc {
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    .categoria {
+        margin-top: 25px;
+        font-size: 1.3rem;
+    }
+
+    .linha {
+        gap: 12px;
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .card {
+        flex-basis: 155px;
+    }
+
+    .card:hover {
+        transform: translateY(-3px);
+    }
+}
+
+@media (max-width: 420px) {
+    header h1 {
+        font-size: 18px;
+    }
+
+    #banner {
+        min-height: 360px;
+    }
+
+    #banner-titulo {
+        font-size: 2rem;
+    }
+
+    .card {
+        flex-basis: 135px;
+    }
+}
+
+/* =========================================================
+   ETAPA 2 — EXPERIÊNCIA CINEMATOGRÁFICA
+   ========================================================= */
+
+/* Cabeçalho integrado ao banner */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    margin-bottom: -88px;
+    min-height: 88px;
+    padding: 22px 5%;
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.96) 0%,
+        rgba(0, 0, 0, 0.58) 65%,
+        transparent 100%
+    );
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+header h1 {
+    font-size: clamp(24px, 2.5vw, 32px);
+    letter-spacing: 1px;
+}
+
+/* Banner principal */
+#banner {
+    height: min(88vh, 900px);
+    min-height: 620px;
+    padding: 130px 6% 70px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    background-position: center 30%;
+    background-size: cover;
+}
+
+#banner::before {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(20, 20, 20, 0.94) 0%,
+            rgba(20, 20, 20, 0.68) 32%,
+            rgba(20, 20, 20, 0.12) 75%,
+            rgba(20, 20, 20, 0.08) 100%
+        ),
+        linear-gradient(
+            0deg,
+            #141414 0%,
+            rgba(20, 20, 20, 0.72) 18%,
+            transparent 65%
+        );
+}
+
+#banner-info {
+    width: 100%;
+    max-width: 680px;
+    margin-bottom: 5vh;
+    padding-top: 30px;
+}
+
+#banner-info h2 {
+    font-size: clamp(3.2rem, 6vw, 6rem);
+    line-height: 1.02;
+    margin-bottom: 22px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    text-shadow: 0 3px 18px rgba(0, 0, 0, 0.65);
+}
+
+#banner-info p {
+    max-width: 600px;
+    font-size: clamp(1rem, 1.3vw, 1.2rem);
+    line-height: 1.6;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+#btnAssistir {
+    padding: 15px 36px;
+    margin-top: 24px;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Busca e controles */
+.controles-container {
+    position: relative;
+    z-index: 2;
+    padding: 24px 5% 12px;
+    gap: 16px;
+}
+
+#inputBusca {
+    max-width: 420px;
+    padding: 14px 18px;
+    border-radius: 5px;
+    background: rgba(35, 35, 35, 0.96);
+    border: 1px solid #555;
+    font-size: 1rem;
+}
+
+#inputBusca:focus {
+    border-color: #fff;
+    outline: none;
+    background: #252525;
+}
+
+#btnAleatorio,
+#btnAbrirModal {
+    min-height: 46px;
+    padding: 12px 22px;
+    border-radius: 5px;
+    font-weight: 800;
+}
+
+/* Categorias e fileiras */
+.categoria {
+    margin: 42px 5% 14px;
+    padding-left: 0;
+    border-left: none;
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+.linha {
+    gap: 16px;
+    padding: 10px 5% 38px;
+}
+
+/* Pôsteres maiores */
+.card {
+    flex: 0 0 240px;
+    border-radius: 7px;
+    background: #202020;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.28);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: scale(1.08) translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    z-index: 5;
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+}
+
+.card .info {
+    min-height: 88px;
+    padding: 14px;
+    background: linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.98),
+        rgba(0, 0, 0, 0.78) 65%,
+        transparent
+    );
+}
+
+.card .info h3 {
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+/* Ajustes para tablets e celulares */
+@media (max-width: 768px) {
+    header {
+        min-height: 72px;
+        margin-bottom: -72px;
+        padding: 17px 4%;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    #banner {
+        height: 72vh;
+        min-height: 500px;
+        padding: 110px 5% 55px;
+        background-position: center;
+    }
+
+    #banner-info {
+        margin-bottom: 3vh;
+    }
+
+    #banner-info h2 {
+        font-size: clamp(2.6rem, 8vw, 4rem);
+        letter-spacing: -1px;
+    }
+
+    #banner-info p {
+        font-size: 1rem;
+    }
+
+    .controles-container {
+        padding: 20px 4% 10px;
+    }
+
+    .categoria {
+        margin: 32px 4% 12px;
+    }
+
+    .linha {
+        padding: 10px 4% 30px;
+        gap: 13px;
+    }
+
+    .card {
+        flex-basis: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        min-height: 64px;
+        margin-bottom: -64px;
+        padding: 14px 4%;
+    }
+
+    header h1 {
+        font-size: 18px;
+    }
+
+    #banner {
+        height: 68vh;
+        min-height: 440px;
+        padding: 95px 5% 42px;
+    }
+
+    #banner-info h2 {
+        font-size: 2.35rem;
+    }
+
+    #banner-info p {
+        font-size: 0.92rem;
+    }
+
+    #btnAssistir {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+
+    .controles-container {
+        gap: 10px;
+    }
+
+    #inputBusca {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .card {
+        flex-basis: 150px;
+    }
+
+    .card .info h3 {
+        font-size: 0.88rem;
+    }
+}
+
+
+/* =========================================================
+   ETAPA 3.1 — CARTÕES PREMIUM
+   ========================================================= */
+
+.card {
+    position: relative;
+    flex: 0 0 240px;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 9px;
+    background: #181818;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: scale(1.075) translateY(-6px);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65);
+    z-index: 10;
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    transition: transform 0.45s ease, filter 0.35s ease;
+}
+
+.card:hover img {
+    transform: scale(1.045);
+    filter: brightness(0.72);
+}
+
+.card .info {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    min-height: 105px;
+    padding: 38px 14px 14px;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.98) 0%,
+        rgba(0, 0, 0, 0.86) 45%,
+        rgba(0, 0, 0, 0.35) 78%,
+        transparent 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.card .info h3 {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 3px;
+}
+
+.card .info p {
+    margin-top: 3px;
+    color: #d0d0d0;
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+/* Ações administrativas */
+.card .acoes {
+    display: flex;
+    gap: 9px;
+    margin-top: 10px;
+    opacity: 0.88;
+}
+
+.card .acoes button {
+    min-width: 34px;
+    min-height: 32px;
+    padding: 6px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 5px;
+    background: rgba(35, 35, 35, 0.95);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.card .acoes button:hover {
+    background: #e50914;
+    transform: translateY(-2px);
+}
+
+/* Acessibilidade: reduz animações quando solicitado */
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .card img,
+    .card .acoes button {
+        transition: none;
+    }
+
+    .card:hover,
+    .card:hover img {
+        transform: none;
+    }
+}
+
+/* Ajustes dos cartões em telas menores */
+@media (max-width: 768px) {
+    .card {
+        flex-basis: 180px;
+    }
+
+    .card:hover {
+        transform: translateY(-3px);
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        flex-basis: 150px;
+    }
+
+    .card .info {
+        min-height: 90px;
+        padding: 30px 10px 10px;
+    }
+
+    .card .info h3 {
+        font-size: 0.88rem;
+    }
+}
+
+
+/* =========================================================
+   ETAPA 3.2 — NAVEGAÇÃO DO CATÁLOGO
+   ========================================================= */
+
+/* Área principal do catálogo */
+#secoes-decadas {
+    position: relative;
+    width: 100%;
+    padding-top: 8px;
+    padding-bottom: 45px;
+}
+
+/* Títulos das décadas */
+#secoes-decadas .categoria {
+    position: relative;
+    margin: 38px 5% 16px;
+    padding: 0 0 10px;
+    border: none;
+    color: #f5f5f5;
+    font-size: clamp(1.35rem, 2vw, 1.8rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+#secoes-decadas .categoria::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin-top: 9px;
+    border-radius: 3px;
+    background: #e50914;
+}
+
+/* Fileiras horizontais */
+#secoes-decadas .linha {
+    display: flex;
+    align-items: stretch;
+    gap: 18px;
+    width: 100%;
+    padding: 12px 5% 32px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: #555 transparent;
+}
+
+/* Barra de rolagem no Chrome e Edge */
+#secoes-decadas .linha::-webkit-scrollbar {
+    height: 7px;
+}
+
+#secoes-decadas .linha::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#secoes-decadas .linha::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 10px;
+}
+
+#secoes-decadas .linha::-webkit-scrollbar-thumb:hover {
+    background: #e50914;
+}
+
+/* Cartões alinhados na navegação */
+#secoes-decadas .linha .card {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    transform-origin: center center;
+}
+
+/* Espaço para ampliação sem cortar os cartões */
+#secoes-decadas .linha {
+    padding-top: 22px;
+    padding-bottom: 38px;
+}
+
+/* Transição suave ao navegar */
+#secoes-decadas .categoria,
+#secoes-decadas .linha {
+    animation: catalogoEntrada 0.45s ease both;
+}
+
+@keyframes catalogoEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Telas menores */
+@media (max-width: 768px) {
+    #secoes-decadas {
+        padding-bottom: 25px;
+    }
+
+    #secoes-decadas .categoria {
+        margin: 30px 4% 12px;
+    }
+
+    #secoes-decadas .linha {
+        gap: 14px;
+        padding: 16px 4% 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    #secoes-decadas .categoria {
+        margin-top: 25px;
+        font-size: 1.3rem;
+    }
+
+    #secoes-decadas .linha {
+        gap: 11px;
+        padding: 14px 4% 24px;
+    }
+}
+
+/* Respeita a preferência por movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    #secoes-decadas .categoria,
+    #secoes-decadas .linha {
+        animation: none;
+    }
+
+    #secoes-decadas .linha {
+        scroll-behavior: auto;
+    }
+}
+
+
+/* =========================================================
+   ETAPA 4.2 — NOVA IDENTIDADE VISUAL DO CABEÇALHO
+   ========================================================= */
+
+header.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    min-height: 86px;
+    margin-bottom: -86px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    background: linear-gradient(
+        180deg,
+        rgba(8, 8, 8, 0.98) 0%,
+        rgba(8, 8, 8, 0.88) 75%,
+        rgba(8, 8, 8, 0.20) 100%
+    );
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* Marca */
+.site-header .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    color: #fff;
+    text-decoration: none;
+}
+
+.site-header .brand-mark {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: linear-gradient(145deg, #ff303b, #a9000b);
+    border-radius: 12px;
+    font-size: 20px;
+    box-shadow: 0 5px 18px rgba(229,9,20,0.35);
+    transition: transform .25s, box-shadow .25s;
+}
+
+.site-header .brand:hover .brand-mark {
+    transform: scale(1.08);
+    box-shadow: 0 7px 24px rgba(229,9,20,0.5);
+}
+
+.site-header .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    gap: 5px;
+}
+
+.site-header .brand-text strong {
+    color: #fff;
+    font-size: 19px;
+    font-weight: 950;
+    letter-spacing: 1.2px;
+}
+
+.site-header .brand-text small {
+    color: #e50914;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 5px;
+}
+
+/* Navegação central */
+.site-header .main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+    flex: 1;
+}
+
+.site-header .nav-link {
+    position: relative;
+    padding: 12px 0;
+    color: #c8c8c8;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 650;
+    transition: color .2s;
+}
+
+.site-header .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 3px;
+    width: 0;
+    height: 2px;
+    background: #e50914;
+    transition: width .25s;
+}
+
+.site-header .nav-link:hover {
+    color: #fff;
+}
+
+.site-header .nav-link:hover::after {
+    width: 100%;
+}
+
+/* Área da conta */
+.site-header .auth-controls {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px !important;
+    flex-shrink: 0;
+}
+
+/* Botão de perfil/login */
+header.site-header #auth-controls #btnLogar {
+    min-height: 43px;
+    padding: 0 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: #fff;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+
+header.site-header #auth-controls #btnLogar:hover {
+    background: rgba(229,9,20,0.18);
+    border-color: #e50914;
+}
+
+/* Botão de sair */
+header.site-header #auth-controls #btnSair {
+    min-height: 43px;
+    margin: 0;
+    padding: 0 17px;
+    color: #ddd;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+header.site-header #auth-controls #btnSair:hover {
+    color: #fff;
+    background: #a9000b;
+    border-color: #e50914;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    header.site-header {
+        min-height: 78px;
+        margin-bottom: -78px;
+        padding: 0 4%;
+        gap: 14px;
+    }
+
+    .site-header .brand {
+        gap: 8px;
+    }
+
+    .site-header .brand-mark {
+        width: 37px;
+        height: 37px;
+        font-size: 17px;
+    }
+
+    .site-header .brand-text strong {
+        font-size: 15px;
+    }
+
+    .site-header .brand-text small {
+        font-size: 9px;
+        letter-spacing: 4px;
+    }
+
+    .site-header .main-nav {
+        gap: 17px;
+    }
+
+    .site-header .nav-link {
+        font-size: 12px;
+    }
+
+    header.site-header #auth-controls #btnLogar,
+    header.site-header #auth-controls #btnSair {
+        min-height: 38px;
+        padding: 0 11px;
+        font-size: 11px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 520px) {
+    header.site-header {
+        min-height: 74px;
+        margin-bottom: -74px;
+        padding: 0 4%;
+        gap: 8px;
+    }
+
+    .site-header .brand {
+        gap: 6px;
+    }
+
+    .site-header .brand-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    .site-header .brand-text strong {
+        font-size: 12px;
+        letter-spacing: .5px;
+    }
+
+    .site-header .brand-text small {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    .site-header .main-nav {
+        gap: 11px;
+    }
+
+    .site-header .nav-link {
+        font-size: 11px;
+    }
+
+    header.site-header #auth-controls {
+        gap: 6px !important;
+    }
+
+    header.site-header #auth-controls #btnLogar,
+    header.site-header #auth-controls #btnSair {
+        min-height: 34px;
+        padding: 0 8px;
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 360px) {
+    .site-header .main-nav {
+        gap: 7px;
+    }
+
+    .site-header .nav-link {
+        font-size: 10px;
+    }
+
+    .site-header .brand-text strong {
+        font-size: 10px;
+    }
+}
+
+
+/* =========================================================
+   ETAPA 5.1 - BANNER CINEMATOGRAFICO
+   ========================================================= */
+
+#banner {
+    position: relative;
+    width: 100%;
+    height: min(92vh, 950px);
+    min-height: 650px;
+    padding: 145px 7% 85px;
+    display: flex;
+    align-items: flex-end;
+    background-size: cover;
+    background-position: center 25%;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+#banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(10, 10, 10, 0.96) 0%,
+            rgba(10, 10, 10, 0.78) 30%,
+            rgba(10, 10, 10, 0.30) 68%,
+            rgba(10, 10, 10, 0.08) 100%
+        ),
+        linear-gradient(
+            0deg,
+            #141414 0%,
+            rgba(20, 20, 20, 0.55) 22%,
+            transparent 65%
+        );
+}
+
+#banner-info {
+    width: 100%;
+    max-width: 740px;
+    margin-bottom: 4vh;
+    padding-top: 35px;
+}
+
+#banner-info::before {
+    content: "CLÁSSICOS QUE MARCARAM GERAÇÕES";
+    display: block;
+    margin-bottom: 20px;
+    color: #ff414b;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+#banner-info h2 {
+    max-width: 720px;
+    margin-bottom: 24px;
+    color: #fff;
+    font-size: clamp(3.4rem, 6.5vw, 6.5rem);
+    line-height: 0.98;
+    font-weight: 950;
+    letter-spacing: -3px;
+    text-shadow: 0 5px 25px rgba(0, 0, 0, 0.85);
+}
+
+#banner-info p {
+    max-width: 620px;
+    margin-bottom: 28px;
+    color: #ededed;
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    line-height: 1.75;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+
+#btnAssistir {
+    min-height: 54px;
+    padding: 0 34px;
+    margin-top: 8px;
+    color: #fff;
+    background: linear-gradient(135deg, #f52230, #b9000c);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 7px;
+    font-size: 1.05rem;
+    font-weight: 850;
+    letter-spacing: 0.2px;
+    box-shadow: 0 8px 28px rgba(229, 9, 20, 0.30);
+    transition: transform .25s, box-shadow .25s, filter .25s;
+}
+
+#btnAssistir:hover {
+    transform: translateY(-3px) scale(1.025);
+    filter: brightness(1.12);
+    box-shadow: 0 12px 35px rgba(229, 9, 20, 0.48);
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    #banner {
+        height: 76vh;
+        min-height: 540px;
+        padding: 120px 5% 65px;
+        background-position: center;
+    }
+
+    #banner-info {
+        max-width: 90%;
+        margin-bottom: 2vh;
+    }
+
+    #banner-info::before {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    #banner-info h2 {
+        font-size: clamp(2.7rem, 8vw, 4.5rem);
+        letter-spacing: -1.5px;
+    }
+
+    #banner-info p {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+}
+
+/* Celulares */
+@media (max-width: 520px) {
+    #banner {
+        height: 70vh;
+        min-height: 470px;
+        padding: 105px 5% 48px;
+        background-position: center;
+    }
+
+    #banner::before {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(10, 10, 10, 0.88),
+                rgba(10, 10, 10, 0.40)
+            ),
+            linear-gradient(
+                0deg,
+                #141414 0%,
+                rgba(20, 20, 20, 0.35) 45%,
+                transparent 100%
+            );
+    }
+
+    #banner-info {
+        max-width: 100%;
+        margin-bottom: 0;
+    }
+
+    #banner-info::before {
+        margin-bottom: 14px;
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    #banner-info h2 {
+        margin-bottom: 16px;
+        font-size: clamp(2.3rem, 10vw, 3.3rem);
+        letter-spacing: -1px;
+    }
+
+    #banner-info p {
+        margin-bottom: 18px;
+        font-size: 0.92rem;
+        line-height: 1.5;
+    }
+
+    #btnAssistir {
+        min-height: 46px;
+        padding: 0 23px;
+        font-size: 0.95rem;
+    }
+}
+
+
+/* =========================================================
+   ETAPA 5.2 - BARRA DE BUSCA E ACOES DO CATALOGO
+   ========================================================= */
+
+.controles-container {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    width: 90%;
+    margin: 0 auto;
+    padding: 24px 28px;
+    background: linear-gradient(
+        135deg,
+        rgba(35, 35, 35, 0.96),
+        rgba(22, 22, 22, 0.96)
+    );
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.28);
+}
+
+#busca-container {
+    flex: 1 1 300px;
+    min-width: 220px;
+}
+
+#inputBusca {
+    display: block;
+    width: 100%;
+    max-width: none;
+    min-height: 50px;
+    padding: 0 20px;
+    color: #fff;
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color .25s, box-shadow .25s, background .25s;
+}
+
+#inputBusca::placeholder {
+    color: #aaa;
+}
+
+#inputBusca:focus {
+    outline: none;
+    background: rgba(0,0,0,0.55);
+    border-color: #e50914;
+    box-shadow: 0 0 0 3px rgba(229,9,20,0.13);
+}
+
+#btnAleatorio,
+#btnAbrirModal {
+    min-height: 50px;
+    padding: 0 22px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .2s, background .2s, box-shadow .2s;
+}
+
+#btnAleatorio {
+    color: #fff;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+}
+
+#btnAleatorio:hover {
+    transform: translateY(-2px);
+    background: rgba(255,255,255,0.15);
+    border-color: rgba(255,255,255,0.38);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+}
+
+#btnAbrirModal {
+    color: #fff;
+    background: linear-gradient(135deg, #f52230, #b9000c);
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 5px 16px rgba(229,9,20,0.22);
+}
+
+#btnAbrirModal:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #ff3541, #d00010);
+    box-shadow: 0 8px 22px rgba(229,9,20,0.35);
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .controles-container {
+        width: 92%;
+        padding: 20px;
+        gap: 12px;
+    }
+
+    #busca-container {
+        flex-basis: 100%;
+    }
+
+    #inputBusca {
+        min-height: 48px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 520px) {
+    .controles-container {
+        width: 92%;
+        padding: 16px;
+        border-radius: 11px;
+        gap: 10px;
+    }
+
+    #busca-container {
+        min-width: 100%;
+    }
+
+    #btnAleatorio,
+    #btnAbrirModal {
+        flex: 1 1 auto;
+        min-height: 45px;
+        padding: 0 12px;
+        font-size: 11px;
+    }
+}
+
+
+/* =========================================================
+   ETAPA 6 - CARDS E FILEIRAS DO CATALOGO
+   ========================================================= */
+
+/* Titulos das decadas */
+#secoes-decadas .categoria {
+    margin-top: 44px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    color: #fff;
+}
+
+#secoes-decadas .categoria::after {
+    width: 58px;
+    height: 4px;
+    margin-top: 11px;
+    background: linear-gradient(90deg, #e50914, rgba(229, 9, 20, 0.25));
+}
+
+/* Fileiras horizontais */
+#secoes-decadas .linha {
+    gap: 20px;
+    padding: 20px 5% 42px;
+    scroll-padding-inline: 5%;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Cartoes */
+#secoes-decadas .linha .card {
+    position: relative;
+    flex: 0 0 clamp(190px, 17vw, 245px);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 10px;
+    background: #181818;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+    transition:
+        transform 0.32s ease,
+        border-color 0.32s ease,
+        box-shadow 0.32s ease;
+}
+
+/* Destaque do cartao */
+#secoes-decadas .linha .card:hover {
+    transform: translateY(-6px) scale(1.045);
+    border-color: rgba(229, 9, 20, 0.65);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+    z-index: 10;
+}
+
+/* Imagens dos desenhos */
+#secoes-decadas .linha .card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    transition:
+        transform 0.4s ease,
+        filter 0.35s ease;
+}
+
+#secoes-decadas .linha .card:hover img {
+    transform: scale(1.06);
+    filter: brightness(0.76);
+}
+
+/* Informacoes sobre o desenho */
+#secoes-decadas .linha .card .info {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    min-height: 112px;
+    padding: 38px 14px 14px;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.98) 0%,
+        rgba(0, 0, 0, 0.82) 58%,
+        transparent 100%
+    );
+}
+
+#secoes-decadas .linha .card .info h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#secoes-decadas .linha .card .info p {
+    margin-top: 5px;
+    color: #d0d0d0;
+    font-size: 0.84rem;
+}
+
+/* Controles administrativos continuam disponiveis */
+#secoes-decadas .linha .card .acoes {
+    position: relative;
+    z-index: 2;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* Rolagem horizontal */
+#secoes-decadas .linha::-webkit-scrollbar {
+    height: 8px;
+}
+
+#secoes-decadas .linha::-webkit-scrollbar-thumb {
+    background: #454545;
+    border-radius: 10px;
+}
+
+#secoes-decadas .linha::-webkit-scrollbar-thumb:hover {
+    background: #e50914;
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    #secoes-decadas .categoria {
+        margin-top: 32px;
+    }
+
+    #secoes-decadas .linha {
+        gap: 15px;
+        padding: 16px 4% 30px;
+    }
+
+    #secoes-decadas .linha .card {
+        flex-basis: 180px;
+    }
+
+    #secoes-decadas .linha .card:hover {
+        transform: translateY(-3px);
+    }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+    #secoes-decadas .categoria {
+        margin-top: 27px;
+        font-size: 1.3rem;
+    }
+
+    #secoes-decadas .linha {
+        gap: 12px;
+        padding: 14px 4% 25px;
+    }
+
+    #secoes-decadas .linha .card {
+        flex-basis: 150px;
+        border-radius: 8px;
+    }
+
+    #secoes-decadas .linha .card .info {
+        min-height: 92px;
+        padding: 30px 10px 10px;
+    }
+
+    #secoes-decadas .linha .card .info h3 {
+        font-size: 0.88rem;
+    }
+}
+
+/* Respeita preferencias de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    #secoes-decadas .linha .card,
+    #secoes-decadas .linha .card img {
+        transition: none;
+    }
+
+    #secoes-decadas .linha .card:hover,
+    #secoes-decadas .linha .card:hover img {
+        transform: none;
+    }
+}
+
+
+/* =========================================================
+   ETAPA 7 - REFINAMENTO DA EXPERIENCIA DE NAVEGACAO
+   ========================================================= */
+
+/* Navegacao principal */
+.site-header .nav-link {
+    position: relative;
+    transition: color 0.25s ease;
+}
+
+.site-header .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    border-radius: 3px;
+    background: #e50914;
+    transition: width 0.25s ease;
+}
+
+.site-header .nav-link:hover,
+.site-header .nav-link:focus-visible {
+    color: #fff;
+}
+
+.site-header .nav-link:hover::after,
+.site-header .nav-link:focus-visible::after {
+    width: 100%;
+}
+
+/* Botoes de perfil e sessao */
+.site-header .profile-button,
+.site-header .logout-button {
+    transition:
+        transform 0.22s ease,
+        background 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+.site-header .profile-button:hover,
+.site-header .logout-button:hover {
+    transform: translateY(-2px);
+}
+
+.site-header .profile-button:active,
+.site-header .logout-button:active {
+    transform: scale(0.97);
+}
+
+/* Botao principal do banner */
+#btnAssistir {
+    min-height: 48px;
+    padding: 13px 25px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    background: linear-gradient(135deg, #f6121d, #b00610);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(229, 9, 20, 0.25);
+    transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease,
+        filter 0.22s ease;
+}
+
+#btnAssistir:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.12);
+    box-shadow: 0 10px 28px rgba(229, 9, 20, 0.4);
+}
+
+#btnAssistir:active {
+    transform: scale(0.97);
+}
+
+/* Campo de busca */
+#inputBusca {
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+#inputBusca:focus-visible {
+    outline: none;
+    border-color: rgba(229, 9, 20, 0.85);
+    background: #202020;
+    box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.14);
+}
+
+/* Botoes dos controles do catalogo */
+#btnAleatorio,
+#btnAbrirModal {
+    transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease,
+        filter 0.22s ease;
+}
+
+#btnAleatorio:hover,
+#btnAbrirModal:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.3);
+}
+
+#btnAleatorio:active,
+#btnAbrirModal:active {
+    transform: scale(0.97);
+}
+
+/* Foco acessivel para controles */
+.site-header a:focus-visible,
+.site-header button:focus-visible,
+#btnAssistir:focus-visible,
+#btnAleatorio:focus-visible,
+#btnAbrirModal:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+/* Rolagem suave entre secoes */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+/* Dispositivos com toque */
+@media (hover: none) {
+    .site-header .nav-link::after {
+        display: none;
+    }
+
+    .site-header .profile-button:hover,
+    .site-header .logout-button:hover,
+    #btnAssistir:hover,
+    #btnAleatorio:hover,
+    #btnAbrirModal:hover {
+        transform: none;
+        filter: none;
+    }
+}
+
+/* Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .site-header .nav-link,
+    .site-header .nav-link::after,
+    .site-header .profile-button,
+    .site-header .logout-button,
+    #btnAssistir,
+    #inputBusca,
+    #btnAleatorio,
+    #btnAbrirModal {
+        transition: none;
+    }
+
+    .site-header .profile-button:hover,
+    .site-header .logout-button:hover,
+    #btnAssistir:hover,
+    #btnAleatorio:hover,
+    #btnAbrirModal:hover {
+        transform: none;
+    }
+}
+
+
+/* =========================================================
+   ETAPA 8 - REFINAMENTO RESPONSIVO
+   ========================================================= */
+
+/* Tablets em orientacao retrato */
+@media (min-width: 521px) and (max-width: 768px) {
+    .site-header .brand-text strong {
+        font-size: 14px;
+    }
+
+    .site-header .main-nav {
+        gap: 13px;
+    }
+
+    #banner {
+        min-height: 520px;
+    }
+
+    .controles-container {
+        max-width: 680px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 520px) {
+    header.site-header {
+        width: 100%;
+        overflow: visible;
+    }
+
+    .site-header .brand {
+        flex-shrink: 1;
+        min-width: 0;
+    }
+
+    .site-header .brand-text {
+        min-width: 0;
+    }
+
+    .site-header .brand-text strong {
+        white-space: nowrap;
+    }
+
+    .site-header .main-nav {
+        flex-shrink: 0;
+    }
+
+    header.site-header #auth-controls {
+        flex-shrink: 0;
+    }
+
+    #banner {
+        min-height: 450px;
+        height: 72svh;
+    }
+
+    #banner-info {
+        width: 100%;
+    }
+
+    #banner-info p {
+        max-width: 95%;
+        font-size: 0.94rem;
+        line-height: 1.55;
+    }
+
+    #btnAssistir {
+        min-height: 46px;
+        padding: 12px 19px;
+        font-size: 0.92rem;
+    }
+
+    .controles-container {
+        align-items: stretch;
+    }
+
+    #inputBusca {
+        width: 100%;
+        min-height: 50px;
+        font-size: 14px;
+    }
+
+    #btnAleatorio,
+    #btnAbrirModal {
+        min-height: 46px;
+        font-size: 12px;
+    }
+
+    #secoes-decadas .linha {
+        scroll-padding-left: 4%;
+        scroll-padding-right: 4%;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #secoes-decadas .linha .card {
+        flex-shrink: 0;
+    }
+}
+
+/* Celulares estreitos */
+@media (max-width: 380px) {
+    header.site-header {
+        gap: 6px;
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+
+    .site-header .brand-mark {
+        width: 29px;
+        height: 29px;
+    }
+
+    .site-header .brand-text strong {
+        font-size: 9px;
+    }
+
+    .site-header .brand-text small {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+
+    .site-header .main-nav {
+        gap: 6px;
+    }
+
+    .site-header .nav-link {
+        font-size: 9px;
+    }
+
+    header.site-header #auth-controls #btnLogar,
+    header.site-header #auth-controls #btnSair {
+        padding: 0 6px;
+        font-size: 9px;
+    }
+
+    #banner {
+        min-height: 430px;
+    }
+
+    #banner-info h2 {
+        font-size: clamp(2rem, 9vw, 2.7rem);
+    }
+
+    .controles-container {
+        width: 94%;
+        padding: 13px;
+    }
+
+    #btnAleatorio,
+    #btnAbrirModal {
+        padding: 0 8px;
+        font-size: 10px;
+    }
+
+    #secoes-decadas .linha .card {
+        flex-basis: 140px;
+    }
+}
+
+/* Acessibilidade em dispositivos touch */
+@media (hover: none) and (pointer: coarse) {
+    #btnAssistir,
+    #btnAleatorio,
+    #btnAbrirModal,
+    .site-header .profile-button,
+    .site-header .logout-button {
+        min-height: 44px;
+    }
+}
+
+/* Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    #secoes-decadas .linha {
+        scroll-behavior: auto;
+    }
+}
+
+
+/* =========================================================
+   ETAPA 9 - CABECALHO PROFISSIONAL COM BUSCA INTEGRADA
+   ========================================================= */
+
+/* Estrutura principal */
+header.site-header {
+    display: grid;
+    grid-template-columns: auto auto minmax(260px, 1fr) auto;
+    align-items: center;
+    gap: clamp(14px, 2vw, 30px);
+    min-height: 86px;
+    padding: 0 4%;
+}
+
+/* Marca */
+.site-header .brand {
+    justify-self: start;
+}
+
+/* Navegação */
+.site-header .main-nav {
+    flex: initial;
+    justify-content: flex-start;
+    gap: 0;
+    white-space: nowrap;
+}
+
+/* Área de pesquisa e sorteio */
+.site-header .header-tools {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
+    width: 100%;
+}
+
+.site-header #busca-container {
+    flex: 1 1 220px;
+    min-width: 130px;
+    max-width: 420px;
+}
+
+.site-header #inputBusca {
+    width: 100%;
+    min-height: 43px;
+    padding: 0 16px;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.07);
+    color: #fff;
+    font-size: 13px;
+    transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.site-header #inputBusca::placeholder {
+    color: #aaa;
+}
+
+.site-header #inputBusca:focus {
+    border-color: #e50914;
+    background: rgba(20,20,20,0.95);
+    box-shadow: 0 0 0 3px rgba(229,9,20,0.14);
+    outline: none;
+}
+
+/* Botão Surpreenda-me */
+.site-header #btnAleatorio {
+    flex: 0 0 auto;
+    min-height: 43px;
+    padding: 0 16px;
+    border: 1px solid rgba(229,9,20,0.55);
+    border-radius: 8px;
+    background: linear-gradient(135deg, #e50914, #a9000b);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.site-header #btnAleatorio:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+    box-shadow: 0 6px 18px rgba(229,9,20,0.25);
+}
+
+/* Área da conta */
+.site-header #auth-controls {
+    justify-self: end;
+    min-width: 0;
+    gap: 9px !important;
+}
+
+.site-header #auth-controls #btnLogar,
+.site-header #auth-controls #btnSair {
+    min-height: 43px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+/* Área administrativa abaixo do banner */
+.controles-container {
+    padding-top: 18px;
+}
+
+/* Tablets e telas menores */
+@media (max-width: 1050px) {
+    header.site-header {
+        grid-template-columns: auto auto minmax(190px, 1fr) auto;
+        gap: 12px;
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+
+    .site-header .brand-text strong {
+        font-size: 15px;
+    }
+
+    .site-header .header-tools {
+        gap: 8px;
+    }
+
+    .site-header #btnAleatorio {
+        padding: 0 11px;
+        font-size: 11px;
+    }
+}
+
+/* Celulares e tablets estreitos */
+@media (max-width: 760px) {
+    header.site-header {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "brand auth"
+            "nav nav"
+            "tools tools";
+        gap: 10px 12px;
+        min-height: 0;
+        margin-bottom: -145px;
+        padding: 12px 4%;
+        align-content: start;
+    }
+
+    .site-header .brand {
+        grid-area: brand;
+    }
+
+    .site-header .main-nav {
+        grid-area: nav;
+        justify-content: flex-start;
+    }
+
+    .site-header #auth-controls {
+        grid-area: auth;
+    }
+
+    .site-header .header-tools {
+        grid-area: tools;
+        justify-content: stretch;
+    }
+
+    .site-header #busca-container {
+        flex: 1 1 auto;
+        max-width: none;
+    }
+
+    .site-header #inputBusca {
+        min-height: 44px;
+    }
+
+    .site-header #btnAleatorio {
+        min-height: 44px;
+    }
+}
+
+/* Celulares pequenos */
+@media (max-width: 380px) {
+    header.site-header {
+        padding-left: 3%;
+        padding-right: 3%;
+        gap: 9px;
+    }
+
+    .site-header .brand-mark {
+        width: 30px;
+        height: 30px;
+    }
+
+    .site-header .brand-text strong {
+        font-size: 10px;
+    }
+
+    .site-header .brand-text small {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+
+    .site-header #btnAleatorio {
+        padding: 0 9px;
+        font-size: 10px;
+    }
+
+    .site-header #auth-controls #btnLogar,
+    .site-header #auth-controls #btnSair {
+        min-height: 35px;
+        padding: 0 8px;
+        font-size: 10px;
+    }
+}
+
+
+/* =========================================================
+   ETAPA 10 - BOTAO ADMINISTRATIVO COMPACTO
+   ========================================================= */
+
+.controles-container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 18px 4%;
+    gap: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+body.is-admin button#btnAbrirModal.admin-only {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center;
+    justify-content: center;
+    width: auto !important;
+    min-width: 190px;
+    max-width: 100%;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    background: linear-gradient(135deg, #f52230, #b9000c);
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 5px 16px rgba(229,9,20,0.22);
+    cursor: pointer;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+body.is-admin button#btnAbrirModal.admin-only:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(229,9,20,0.35);
+}
+
+/* Celulares */
+@media (max-width: 520px) {
+    .controles-container {
+        justify-content: center;
+        width: 100%;
+        padding: 16px 4%;
+    }
+
+    body.is-admin button#btnAbrirModal.admin-only {
+        min-width: 180px;
+        width: auto !important;
+        min-height: 44px;
+        padding: 0 20px;
+        font-size: 12px;
+    }
+}
+
+/* Telas muito estreitas */
+@media (max-width: 360px) {
+    body.is-admin button#btnAbrirModal.admin-only {
+        min-width: 0;
+        max-width: 100%;
+        padding: 0 16px;
+    }
+}
+
+
+/* =========================================================
+   ETAPA 11 - ABERTURA CINEMATOGRAFICA DESENHOS ANTIGOS
+   ========================================================= */
+
+#intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #050505;
+    animation: intro-exit 0.7s ease-in-out 1.9s forwards;
+}
+
+.intro-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    animation: intro-zoom 1.5s ease-out both;
+}
+
+.intro-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #fff;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-shadow: 0 0 25px rgba(229, 9, 20, 0.45);
+}
+
+.intro-mark {
+    color: #e50914;
+    font-size: clamp(2.8rem, 8vw, 5rem);
+    text-shadow: 0 0 25px rgba(229, 9, 20, 0.8);
+}
+
+.intro-title {
+    color: #fff;
+    font-size: clamp(2.2rem, 8vw, 5rem);
+    font-weight: 900;
+}
+
+.intro-subtitle {
+    flex-basis: 100%;
+    margin-top: -8px;
+    color: #e50914;
+    font-size: clamp(1.5rem, 5vw, 2.7rem);
+    letter-spacing: 12px;
+}
+
+.intro-line {
+    width: 0;
+    max-width: 280px;
+    height: 3px;
+    margin-top: 25px;
+    background: #e50914;
+    box-shadow: 0 0 18px #e50914;
+    animation: intro-line 0.8s ease-out 0.5s forwards;
+}
+
+.intro-tagline {
+    margin-top: 18px;
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 4px;
+    opacity: 0;
+    animation: intro-tagline 0.6s ease 0.7s forwards;
+}
+
+@keyframes intro-zoom {
+    from {
+        opacity: 0;
+        transform: scale(0.65);
+        filter: blur(12px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes intro-line {
+    to {
+        width: 80%;
+    }
+}
+
+@keyframes intro-tagline {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes intro-exit {
+    to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #intro-screen {
+        animation-duration: 0.2s;
+        animation-delay: 0.8s;
+    }
+
+    .intro-content,
+    .intro-line,
+    .intro-tagline {
+        animation-duration: 0.2s;
+        animation-delay: 0s;
+    }
+}
+
+
+/* =========================================================
+   ETAPA 12 - CARREGAMENTO CINEMATOGRAFICO DO PLAYER
+   ========================================================= */
+
+#player-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.player-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background: #050505;
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: opacity 0.3s ease;
+}
+
+.player-spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid rgba(255,255,255,0.15);
+    border-top-color: #e50914;
+    border-radius: 50%;
+    animation: player-spin 0.8s linear infinite;
+    box-shadow: 0 0 18px rgba(229,9,20,0.2);
+}
+
+.player-loading.error {
+    color: #ff7777;
+}
+
+.player-loading.error .player-spinner {
+    display: none;
+}
+
+@keyframes player-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .player-spinner {
+        animation-duration: 2s;
+    }
+}
+
+
+/* ETAPA 12.9 - BOTAO FECHAR PLAYER */
+
+#player-container #btnFecharVideo {
+    position: absolute !important;
+    top: 18px !important;
+    right: 18px !important;
+    z-index: 2147483647 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 46px !important;
+    height: 46px !important;
+    padding: 0 !important;
+    border: 2px solid #fff !important;
+    border-radius: 50% !important;
+    background: #e50914 !important;
+    color: #fff !important;
+    font-size: 25px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 18px rgba(0,0,0,.7) !important;
+    pointer-events: auto !important;
+}
+
+#player-container #btnFecharVideo:hover {
+    background: #b20710 !important;
+    transform: scale(1.08);
+}
+
+
+/* ETAPA 12 - BOTAO FECHAR FIXO NA TELA */
+#player-container #btnFecharVideo {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    left: auto !important;
+    z-index: 2147483647 !important;
+}
+
+
+/* ETAPA 12.1 - CAMADA DO PLAYER ACIMA DO CABECALHO */
+#player-container {
+    z-index: 2147483646 !important;
+}
+
+
+/* =========================================================
+   ETAPA 13 - RODAPE CINEMATOGRAFICO
+   ========================================================= */
+
+.site-footer {
+    position: relative;
+    width: 100%;
+    padding: 65px 20px 35px;
+    margin-top: 65px;
+    background: linear-gradient(180deg, #111 0%, #050505 100%);
+    border-top: 2px solid rgba(229, 9, 20, 0.75);
+    overflow: hidden;
+}
+
+.site-footer::before {
+    content: "";
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 420px;
+    height: 180px;
+    background: rgba(229, 9, 20, 0.08);
+    filter: blur(75px);
+    pointer-events: none;
+}
+
+.footer-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 15px;
+}
+
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.footer-brand-mark {
+    color: #e50914;
+    font-size: 27px;
+    text-shadow: 0 0 15px rgba(229, 9, 20, 0.45);
+}
+
+.footer-brand-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1;
+}
+
+.footer-brand-text strong {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.footer-brand-text small {
+    margin-top: 4px;
+    color: #e50914;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 5px;
+}
+
+.footer-tagline {
+    color: #aaa;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.footer-divider {
+    width: 65px;
+    height: 2px;
+    margin: 10px 0;
+    background: #e50914;
+    box-shadow: 0 0 12px rgba(229, 9, 20, 0.5);
+}
+
+.footer-copyright {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.footer-credit {
+    color: #666;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.footer-credit strong {
+    color: #aaa;
+    font-weight: 800;
+}
+
+@media (max-width: 520px) {
+    .site-footer {
+        padding: 50px 16px 30px;
+        margin-top: 45px;
+    }
+
+    .footer-brand-text strong {
+        font-size: 21px;
+    }
+
+    .footer-copyright {
+        max-width: 290px;
+    }
+
+    .footer-tagline {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+}
+
+
+/* =========================================================
+   ETAPA 14 - ANIMACAO DE ENTRADA DOS CARDS
+   ========================================================= */
+
+#secoes-decadas .linha .card.card-reveal {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+    transition:
+        opacity 0.55s ease,
+        transform 0.55s cubic-bezier(.2, .7, .2, 1);
+    will-change: opacity, transform;
+}
+
+#secoes-decadas .linha .card.card-reveal.card-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    will-change: auto;
+}
+
+/* Preserva o efeito de destaque ao passar o mouse */
+#secoes-decadas .linha .card.card-reveal.card-visible:hover {
+    transform: translateY(-6px) scale(1.045);
+}
+
+@media (max-width: 768px) {
+    #secoes-decadas .linha .card.card-reveal.card-visible:hover {
+        transform: translateY(-3px);
+    }
+}
+
+/* Acessibilidade: respeita a preferencia por menos movimento */
+@media (prefers-reduced-motion: reduce) {
+    #secoes-decadas .linha .card.card-reveal,
+    #secoes-decadas .linha .card.card-reveal.card-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        will-change: auto;
+    }
+}
+
+
+/* =========================================================
+   ETAPA 15 - ACABAMENTO VISUAL FINAL
+   ========================================================= */
+
+/* Padronizacao de transicoes dos botoes */
+.site-header button,
+#btnAssistir,
+#btnAleatorio,
+#btnAbrirModal,
+#player-container #btnFecharVideo,
+.modal-content button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Feedback ao pressionar botoes */
+.site-header button:active,
+#btnAssistir:active,
+#btnAleatorio:active,
+#btnAbrirModal:active,
+#player-container #btnFecharVideo:active,
+.modal-content button:active {
+    filter: brightness(0.88);
+}
+
+/* Campos com acabamento mais refinado */
+.site-header #inputBusca {
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.28);
+}
+
+.site-header #inputBusca:focus-visible {
+    outline: 2px solid rgba(229,9,20,0.45);
+    outline-offset: 2px;
+}
+
+/* Consistencia visual nos botoes de acao dos cards */
+#secoes-decadas .card .acoes button {
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#secoes-decadas .card .acoes button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+/* Foco acessivel nos botoes dos modais */
+.modal-content button:focus-visible,
+.modal-content input:focus-visible,
+.modal-content select:focus-visible,
+.modal-content textarea:focus-visible {
+    outline: 2px solid #e50914;
+    outline-offset: 3px;
+}
+
+/* Evita animacoes excessivas para quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+    .site-header button,
+    #btnAssistir,
+    #btnAleatorio,
+    #btnAbrirModal,
+    #player-container #btnFecharVideo,
+    #secoes-decadas .card .acoes button,
+    .modal-content button {
+        transition: none !important;
+    }
+}
+
+
+/* ETAPA 16 - BOTAO DE PESQUISA COM LUPA */
+.site-header .search-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.site-header .search-field #inputBusca {
+    width: 100%;
+    padding-right: 54px;
+}
+
+.site-header #btnBuscarDesenho {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.site-header #btnBuscarDesenho svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.site-header #btnBuscarDesenho:hover {
+    background: rgba(229, 9, 20, 0.18);
+    color: #ff303a;
+}
+
+.site-header #btnBuscarDesenho:focus-visible {
+    outline: 2px solid #e50914;
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+    .site-header #btnBuscarDesenho {
+        width: 40px;
+        height: 38px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header #btnBuscarDesenho {
+        transition: none;
+    }
+}
