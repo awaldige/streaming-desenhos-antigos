@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 /**
  * Conexão centralizada com o banco de dados.
