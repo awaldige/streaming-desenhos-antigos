@@ -1,4 +1,3 @@
-
 <?php
 
 $configPath = __DIR__ . '/config.local.php';
